@@ -1,0 +1,25 @@
+package com.harshdeepkanhai.booklibrary;
+
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+
+@Service
+public class BookService {
+    private final Map<Long, Book> books = new HashMap<>();
+    private long nextId = 1;
+
+    public List<Book> getAllBooks() {
+        return new ArrayList<>(books.values());
+    }
+
+    public Optional<Book> getBookById(Long id) {
+        return Optional.ofNullable(books.get(id));
+    }
+
+    public Book addBook(String title, String author) {
+        Book book = new Book(nextId++, title, author);
+        books.put(book.getId(), book);
+        return book;
+    }
+}
