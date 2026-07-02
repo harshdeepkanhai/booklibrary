@@ -22,4 +22,10 @@ public class BookService {
         books.put(book.getId(), book);
         return book;
     }
+
+    public BookService() {
+        addBook("Idgaah", "Premchand");
+        addBook("Harry Potter and the Sorceror's Stone", "J.K. Rowling");
+        addBook("The Time Machine", "H.G. Wells");
+    }
 }
