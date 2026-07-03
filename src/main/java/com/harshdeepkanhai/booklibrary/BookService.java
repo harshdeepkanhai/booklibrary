@@ -23,6 +23,10 @@ public class BookService {
         return book;
     }
 
+    public Optional<Book> deleteBookById(Long id) {
+        return Optional.ofNullable(books.remove(id));
+    }
+
     public BookService() {
         addBook("Idgaah", "Premchand");
         addBook("Harry Potter and the Sorceror's Stone", "J.K. Rowling");
