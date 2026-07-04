@@ -1,5 +1,6 @@
 package com.harshdeepkanhai.booklibrary;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,8 +22,9 @@ public class BookController {
     }
 
     @GetMapping("/{id}")
-    public Optional<Book> getBookById(@PathVariable Long id) {
-        return bookService.getBookById(id);
+    public ResponseEntity<Book> getBookById(@PathVariable Long id) {
+        Optional<Book> book = bookService.getBookById(id);
+        return book.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
@@ -31,7 +33,8 @@ public class BookController {
     }
 
     @DeleteMapping("/{id}")
-    public Optional<Book> deleteBookById(@PathVariable Long id) {
-        return bookService.deleteBookById(id);
+    public ResponseEntity<Book> deleteBookById(@PathVariable Long id) {
+        Optional<Book> book = bookService.deleteBookById(id);
+        return book.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 }
