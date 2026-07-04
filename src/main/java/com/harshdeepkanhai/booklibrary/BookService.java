@@ -9,6 +9,12 @@ public class BookService {
     private final Map<Long, Book> books = new HashMap<>();
     private long nextId = 1;
 
+    public BookService() {
+        addBook("Idgaah", "Premchand");
+        addBook("Harry Potter and the Sorceror's Stone", "J.K. Rowling");
+        addBook("The Time Machine", "H.G. Wells");
+    }
+
     public List<Book> getAllBooks() {
         return new ArrayList<>(books.values());
     }
@@ -27,9 +33,4 @@ public class BookService {
         return Optional.ofNullable(books.remove(id));
     }
 
-    public BookService() {
-        addBook("Idgaah", "Premchand");
-        addBook("Harry Potter and the Sorceror's Stone", "J.K. Rowling");
-        addBook("The Time Machine", "H.G. Wells");
-    }
 }
